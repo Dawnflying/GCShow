@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GC动画可视化 - 垃圾回收过程演示</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔄 垃圾回收动画可视化</h1>
+            <p class="subtitle">深入理解不同系统的内存回收机制</p>
+        </header>
+
+        <nav class="gc-selector">
+            <div class="category">
+                <h3>JVM 垃圾回收器</h3>
+                <button class="gc-btn active" data-gc="parnew">ParNew GC</button>
+                <button class="gc-btn" data-gc="cms">CMS GC</button>
+                <button class="gc-btn" data-gc="g1">G1 GC</button>
+                <button class="gc-btn" data-gc="zgc">ZGC</button>
+            </div>
+            <div class="category">
+                <h3>其他语言/系统</h3>
+                <button class="gc-btn" data-gc="python">Python GC</button>
+                <button class="gc-btn" data-gc="golang">Go GC</button>
+                <button class="gc-btn" data-gc="linux">Linux OOM</button>
+            </div>
+        </nav>
+
+        <div class="visualization-area">
+            <div class="info-panel">
+                <h2 id="gc-title">ParNew GC - 新生代并行回收器</h2>
+                <p id="gc-description">ParNew是一个年轻代垃圾收集器，使用复制算法，多线程并行收集。</p>
+                <div id="gc-stats" class="stats">
+                    <div class="stat-item">
+                        <span class="stat-label">已用内存:</span>
+                        <span id="stat-used" class="stat-value">0 MB</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">存活对象:</span>
+                        <span id="stat-alive" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">回收次数:</span>
+                        <span id="stat-collections" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">暂停时间:</span>
+                        <span id="stat-pause" class="stat-value">0 ms</span>
+                    </div>
+                </div>
+            </div>
+
+            <canvas id="gc-canvas"></canvas>
+
+            <div class="controls">
+                <button id="btn-play" class="control-btn primary">▶ 开始</button>
+                <button id="btn-pause" class="control-btn">⏸ 暂停</button>
+                <button id="btn-reset" class="control-btn">🔄 重置</button>
+                <button id="btn-step" class="control-btn">⏭ 单步</button>
+                <div class="speed-control">
+                    <label for="speed">速度:</label>
+                    <input type="range" id="speed" min="0.1" max="3" step="0.1" value="1">
+                    <span id="speed-value">1x</span>
+                </div>
+            </div>
+
+            <div class="legend" id="legend">
+                <!-- 图例将由JavaScript动态生成 -->
+            </div>
+
+            <div class="explanation" id="explanation">
+                <!-- 详细说明将由JavaScript动态生成 -->
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2025 GC动画可视化 | 教育用途 | <a href="https://github.com/Dawnflying/GCShow" target="_blank">GitHub</a></p>
+        </footer>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/gc-visualizers/parnew.js"></script>
+    <script src="js/gc-visualizers/cms.js"></script>
+    <script src="js/gc-visualizers/g1.js"></script>
+    <script src="js/gc-visualizers/zgc.js"></script>
+    <script src="js/gc-visualizers/python.js"></script>
+    <script src="js/gc-visualizers/golang.js"></script>
+    <script src="js/gc-visualizers/linux.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
